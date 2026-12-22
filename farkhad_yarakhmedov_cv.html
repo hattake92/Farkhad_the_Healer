@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Резюме — Целитель-Клирик Фархад Ярахмедов</title>
+  <style>
+    :root {
+      --navy: #142623;
+      --navy-light: #1e3833;
+      --gold: #a88b52;
+      --gold-soft: #d4bc89;
+      --heal-accent: #47c697;
+      --gray-bg: #1a2422;
+      --card-bg: #f8faf9;
+      --text-main: #142623;
+      --text-muted: #495a56;
+      --border: #cfd9d6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, #c6d2ce 0%, #e4ebe8 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 32px 16px;
+      line-height: 1.5;
+    }
+
+    .cv-container {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(20, 38, 35, 0.2);
+      border: 2px solid var(--gold);
+      display: grid;
+      grid-template-columns: 340px 1fr;
+    }
+
+    /* Левая колонка с видео */
+    .sidebar {
+      background: var(--navy);
+      color: #f1f6f4;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      border-right: 3px solid var(--gold);
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: var(--gray-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 22px rgba(71, 198, 151, 0.22), inset 0 0 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% center;
+      display: block;
+      cursor: pointer;
+    }
+
+    .video-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--gold);
+      background: var(--navy-light);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:hover {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    #fileInput {
+      display: none;
+    }
+
+    .status-note {
+      font-size: 12px;
+      color: #b5ccc6;
+      text-align: center;
+      min-height: 16px;
+    }
+
+    .sidebar-section h3 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold-soft);
+      border-bottom: 1px solid rgba(168, 139, 82, 0.45);
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+
+    .sidebar-list {
+      list-style: none;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: #dbe8e4;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      background: rgba(71, 198, 151, 0.14);
+      border: 1px solid rgba(168, 139, 82, 0.65);
+      color: #eef6e8;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    /* Правая колонка с текстом резюме */
+    .main {
+      padding: 36px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .header {
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--navy);
+      color: var(--gold-soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .header h2 {
+      font-size: 20px;
+      color: #21594a;
+      margin-top: 4px;
+      font-weight: 700;
+    }
+
+    .header .subtitle {
+      font-size: 15px;
+      color: var(--gold);
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    .section h2 {
+      font-size: 18px;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      border-left: 4px solid var(--gold);
+      padding-left: 12px;
+      margin-bottom: 12px;
+    }
+
+    .summary-text {
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .item {
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .item-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .item-date {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .item-org {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 6px;
+    }
+
+    .item ul {
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .skill-box {
+      background: #edf3f1;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .skill-box strong {
+      display: block;
+      font-size: 13px;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .bar-bg {
+      height: 8px;
+      background: #cdd9d5;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--navy), var(--heal-accent), var(--gold));
+      border-radius: 999px;
+    }
+
+    @media (max-width: 780px) {
+      .cv-container {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        border-right: none;
+        border-bottom: 3px solid var(--gold);
+      }
+      .video-frame {
+        max-width: 300px;
+        margin: 0 auto;
+      }
+      .main {
+        padding: 26px 22px;
+      }
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cv-container">
+    <!-- Левая колонка -->
+    <aside class="sidebar">
+      <div class="video-frame">
+        <video id="clericVideo" src="./gemini_generated_video_4cae989b.mp4" autoplay loop muted playsinline title="Нажмите для паузы или воспроизведения">
+          Ваш браузер не поддерживает воспроизведение видео.
+        </video>
+      </div>
+
+      <div class="video-controls">
+        <input type="file" id="fileInput" accept="video/mp4,video/webm,video/*" />
+      </div>
+      <div class="status-note" id="statusNote"></div>
+
+      <div class="sidebar-section">
+        <h3>Контакты</h3>
+        <ul class="sidebar-list">
+          <li>📍 Лазарет «Святой Подорожник», палата № 1</li>
+          <li>✨ Зов о помощи: «Фархад, хил!» (не работает, если сам полез в огонь)</li>
+          <li>🦊 Ассистент: ручной лисёнок (принимает запись за вкусняшки)</li>
+          <li>☕ Тариф: крепкий чай, благодарность и клятва не танчить лицом</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Школы исцеления</h3>
+        <div class="tag-list">
+          <span class="tag">Аура спокойствия</span>
+          <span class="tag">Воскрешение в понедельник</span>
+          <span class="tag">Снятие выгорания</span>
+          <span class="tag">Терапия посохом</span>
+          <span class="tag">Благословение кофеином</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Языки</h3>
+        <ul class="sidebar-list">
+          <li>Русский — свободно (включая нечитаемый врачебный почерк)</li>
+          <li>Древнеклерикальный — только когда закончилась мана</li>
+          <li>Лисий — понимаю фамильяра по одному голодному взгляду</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Правая колонка -->
+    <main class="main">
+      <header class="header">
+        <span class="badge">Хил по талонам (и по настроению)</span>
+        <h1>Фархад Ярахмедов</h1>
+        <h2>Верховный Целитель-Клирик</h2>
+        <div class="subtitle">Мастер светлого посоха, экстренного «ща подлечу» и терапии здравым смыслом</div>
+      </header>
+
+      <section class="section">
+        <h2>О себе</h2>
+        <p class="summary-text">
+          Дипломированный Целитель-Клирик уровня Senior с железной выдержкой и почти безлимитным запасом терпения.
+          Способен поднять павшего союзника с 1% HP, залатать пробитую самооценку и мягко намекнуть танку,
+          что стоять в красной луже урона — так себе стратегия. Носит белый плащ с капюшоном не ради пафоса,
+          а чтобы в хаосе боя все видели, за чью спину прятаться. Очки дают +15 к зоркости: безошибочно определяет,
+          кто реально при смерти, а кто просто симулирует, чтобы пропустить созвон.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2>Опыт работы</h2>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-title">Главный Клирик Отделения Экстренной Реанимации Пати</span>
+            <span class="item-date">2021 — н.в.</span>
+          </div>
+          <div class="item-org">Орден Святого Ибупрофена и Бесконечного Терпения</div>
+          <ul>
+            <li>Вытащил с того света 147 союзников, 146 из которых через минуту снова прыгнули в ту же ловушку.</li>
+            <li>Разработал авторское заклинание «Массовое Снятие Стресса» — особенно эффективно по пятницам после 18:00.</li>
+            <li>Назначил лисёнка-фамильяра младшим психотерапевтом: боевой дух отряда вырос на 300%, запасы печенья упали до нуля.</li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-title">Дежурный Целитель и Кризис-Менеджер по Чужим Косякам</span>
+            <span class="item-date">2018 — 2021</span>
+          </div>
+          <div class="item-org">Храм «Само Пройдёт, Но Лучше Помазать»</div>
+          <ul>
+            <li>Внедрил протокол выборочного исцеления: кто громче всех кричит «где хил?!» — лечится последним и с нравоучением.</li>
+            <li>Оптимизировал расход маны на 40%, заменив половину древних свитков профилактическим постукиванием посоха по каске.</li>
+            <li>Провёл успешный обряд изгнания понедельничной хандры с помощью зелёной ауры, горячего чая и точного мема.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Навыки</h2>
+        <div class="skills-grid">
+          <div class="skill-box">
+            <strong>Спасение союзников на 1% HP (99%)</strong>
+            <div class="bar-bg"><div class="bar-fill" style="width: 99%;"></div></div>
+          </div>
+          <div class="skill-box">
+            <strong>Пафосное сияние в белом плаще (100%)</strong>
+            <div class="bar-bg"><div class="bar-fill" style="width: 100%;"></div></div>
+          </div>
+          <div class="skill-box">
+            <strong>Успокоение паникующего отряда (94%)</strong>
+            <div class="bar-bg"><div class="bar-fill" style="width: 94%;"></div></div>
+          </div>
+          <div class="skill-box">
+            <strong>Желание хилить убежавших вперёд танка (8%)</strong>
+            <div class="bar-bg"><div class="bar-fill" style="width: 8%;"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Образование</h2>
+        <div class="item">
+          <div class="item-header">
+            <span class="item-title">Высшая Духовная Академия Белой Магии и Подорожника</span>
+            <span class="item-date">Диплом с золотой аурой</span>
+          </div>
+          <div class="item-org">Специальность: «Воскрешение безнадёжных проектов, павших бойцов и утренней мотивации»</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const video = document.getElementById('clericVideo');
+    const fileInput = document.getElementById('fileInput');
+    const statusNote = document.getElementById('statusNote');
+
+    video.addEventListener('click', () => {
+      if (video.paused) {
+        video.play().catch(() => {});
+        statusNote.textContent = '';
+      } else {
+        video.pause();
+        statusNote.textContent = 'Видео на паузе (нажмите, чтобы продолжить)';
+      }
+    });
+
+    video.addEventListener('error', () => {
+      statusNote.textContent = 'Не найден файл gemini_generated_video_4cae989b.mp4 рядом с HTML.';
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      video.src = URL.createObjectURL(file);
+      video.play().catch(() => {});
+      statusNote.textContent = 'Загружено: ' + file.name;
+    });
+  </script>
+</body>
+</html>
